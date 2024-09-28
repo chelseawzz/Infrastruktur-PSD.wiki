@@ -6,6 +6,7 @@ Basic steps in any exploratory data analysis :
 3. Visualisasi untuk analisis tren, deteksi anomali, deteksi outlier (dan penghapusan).
 
 Steps in EDA : 
+
 <img width="743" alt="1" src="https://github.com/user-attachments/assets/19840d2e-095c-4cd5-9038-b434b6ab495a">
 
 Mengapa EDA penting : 
@@ -68,14 +69,14 @@ data.describe()
 data.head(20)
 ```
 
-5. Mengecek data duplikat
+5. Mengecek data duplikat.
 ```python
 # Check for duplicate rows
 duplicates = data.duplicated().sum()
 print(f'Duplicate Rows: {duplicates}')
 ```
 
-6. Mengecek nilai unik pada data
+6. Mengecek nilai unik pada data.
 ```python
 data.nunique()
 ```
@@ -84,4 +85,65 @@ data.nunique()
 ```python
 null_values = data.isnull().sum()
 null_values
+```
+
+### Mencari Korelasi pada data : 
+
+1. Melihat semua jenis kondisi cuaca yang unik di 'condition_text'.
+```python
+jenis_condition = data['condition_text'].unique()
+jenis_condition
+```
+2. Menghitung korelasi antara Suhu(c) dengan Kualitas Udara.
+```python
+correlation_matrix = data[['temperature_celsius', 'air_quality_PM2.5', 'air_quality_PM10']].corr()
+print(correlation_matrix)
+# Membuat heatmap
+plt.figure(figsize=(8, 6))
+sns.heatmap(correlation_matrix, annot=True, cmap='coolwarm', fmt=".2f", square=True, cbar=True)
+plt.title('Heatmap of Temperature and Air Quality Correlation')
+plt.show()
+```
+
+3. Menghitung korelasi antara Suhu(c) dengan Kecepatan Angin.
+```python
+correlation_matrix1 = data[['temperature_celsius', 'wind_mph', 'wind_kph']].corr()
+print(correlation_matrix1)
+
+# Membuat heatmap
+plt.figure(figsize=(8, 6))
+sns.heatmap(correlation_matrix1, annot=True, cmap='coolwarm', fmt=".2f", square=True, cbar=True)
+plt.title('Heatmap of Temperature and Wind Velocity')
+plt.show()
+```
+
+4. Menghitung korelasi antara Suhu(c) dengan Kelembaban.
+```python
+correlation_matrix2 = data[['humidity', 'temperature_celsius']].corr()
+print(correlation_matrix2)
+# Membuat heatmap
+plt.figure(figsize=(8, 6))
+sns.heatmap(correlation_matrix2, annot=True, cmap='coolwarm', fmt=".2f", square=True, cbar=True)
+plt.title('Heatmap of Temperature and humidity')
+plt.show()
+```
+
+5. Menghitung korelasi antara Suhu(c) dengan Curah Hujan.
+correlation_matrix3 = data[['precip_mm', 'precip_in','temperature_celsius']].corr()
+print(correlation_matrix3)
+# Membuat heatmap
+plt.figure(figsize=(8, 6))
+sns.heatmap(correlation_matrix3, annot=True, cmap='coolwarm', fmt=".2f", square=True, cbar=True)
+plt.title('Heatmap of Temperature and Precipitation')
+plt.show()
+
+### Mencari Insight pada data : 
+
+1. Lakukan Filter pada data untuk menemukan suatu wawasan.
+Misalnya pada data diatas ada beberapa insight yang bisa diambil :
+
+```python
+filtered_data = data[data['condition_text'].str.lower() == 'partly cloudy']
+filtered_data[['location_name', 'temperature_celsius', 'condition_text']]
+# Kode ini digunakan untuk mendapatkan informasi tentang lokasi dan suhu untuk kondisi cuaca "partly cloudy."
 ```
