@@ -52,6 +52,8 @@ import seaborn as sns
 data = pd.read_csv('C:\\Users\\ASUS\\Downloads\\GlobalWeatherRepository.csv')
 data
 ```
+[Link Dataset](https://www.kaggle.com/datasets/nelgiriyewithana/global-weather-repository)
+
 2. Mengecek Informasi yang dimiliki data.
 
 ```python
@@ -129,6 +131,7 @@ plt.show()
 ```
 
 5. Menghitung korelasi antara Suhu(c) dengan Curah Hujan.
+```python
 correlation_matrix3 = data[['precip_mm', 'precip_in','temperature_celsius']].corr()
 print(correlation_matrix3)
 # Membuat heatmap
@@ -136,14 +139,98 @@ plt.figure(figsize=(8, 6))
 sns.heatmap(correlation_matrix3, annot=True, cmap='coolwarm', fmt=".2f", square=True, cbar=True)
 plt.title('Heatmap of Temperature and Precipitation')
 plt.show()
+```
 
 ### Mencari Insight pada data : 
 
-1. Lakukan Filter pada data untuk menemukan suatu wawasan.
-Misalnya pada data diatas ada beberapa insight yang bisa diambil :
+Lakukan Filter pada data untuk menemukan suatu wawasan.
+1. Mencari informasi terkait Suhu dengan Kondisi Cuaca :
 
 ```python
+# Kode ini digunakan untuk mendapatkan informasi tentang lokasi dan suhu untuk kondisi cuaca "partly cloudy."
 filtered_data = data[data['condition_text'].str.lower() == 'partly cloudy']
 filtered_data[['location_name', 'temperature_celsius', 'condition_text']]
-# Kode ini digunakan untuk mendapatkan informasi tentang lokasi dan suhu untuk kondisi cuaca "partly cloudy."
 ```
+
+```python
+# Membuat boxplot untuk suhu dalam Celsius
+plt.figure(figsize=(8, 6))
+sns.boxplot(data=filtered_data, y='temperature_celsius')
+plt.title('Boxplot of Temperature (Celsius) for Partly Cloudy Condition')
+plt.ylabel('Temperature (Celsius)')
+plt.show()
+```
+
+```python
+# Membuat boxplot untuk suhu dalam Celsius
+plt.figure(figsize=(8, 6))
+sns.boxplot(data=filtered_data, y='temperature_celsius')
+plt.title('Boxplot of Temperature (Celsius) for Partly Cloudy Condition')
+plt.ylabel('Temperature (Celsius)')
+plt.show()
+```
+
+```python
+# Kode ini digunakan untuk mendapatkan informasi tentang lokasi dan suhu untuk kondisi cuaca "Sunny."
+filtered_data2 = data[data['condition_text'] == 'Sunny']
+filtered_data2[['location_name', 'temperature_celsius', 'condition_text']]
+```
+
+```python
+# Membuat boxplot untuk suhu dalam Celsius
+plt.figure(figsize=(8, 6))
+sns.boxplot(data=filtered_data2, y='temperature_celsius')
+
+# Menambahkan judul dan label
+plt.title('Boxplot of Temperature (Celsius) for Sunny')
+plt.ylabel('Temperature (Celsius)')
+
+# Menampilkan plot
+plt.show()
+```
+
+```python
+# Kode ini digunakan untuk mendapatkan informasi tentang lokasi dan suhu untuk kondisi cuaca "Clear."
+filtered_data3 = data[data['condition_text'] == 'Sunny']
+filtered_data3[['location_name', 'air_quality_Ozone', 'condition_text']]
+```
+
+```python
+# Membuat boxplot
+plt.figure(figsize=(10, 6))
+sns.boxplot(x='condition_text', y='air_quality_Ozone', data=filtered_data3)
+plt.title('Boxplot of Air Quality Ozone Levels', fontsize=16)
+plt.xlabel('Weather Condition', fontsize=14)
+plt.ylabel('Ozone Level (ppb)', fontsize=14)
+plt.grid(axis='y')
+
+# Menampilkan plot
+plt.show()
+```
+
+```python
+# Kode ini digunakan untuk mendapatkan informasi tentang lokasi dan suhu untuk kondisi cuaca "Clear."
+filtered_data3 = data[data['condition_text'] == 'Sunny']
+filtered_data3[['location_name', 'temperature_celsius', 'condition_text']]
+```
+
+```python
+# Kode ini digunakan untuk mendapatkan informasi tentang lokasi dan suhu untuk kondisi cuaca "Moderate or heavy rain with thunder."
+filtered_data6 = data[data['condition_text'] == 'Moderate or heavy rain with thunder']
+filtered_data3[['location_name', 'temperature_celsius', 'condition_text']]
+```
+
+```python
+# Membuat boxplot untuk suhu dalam Celsius
+plt.figure(figsize=(8, 6))
+sns.boxplot(data=filtered_data6, y='temperature_celsius')
+
+# Menambahkan judul dan label
+plt.title('Boxplot of Temperature (Celsius) for Moderate or heavy rain with thunder')
+plt.ylabel('Temperature (Celsius)')
+
+# Menampilkan plot
+plt.show()
+```
+
+Terimakasih : 😊
