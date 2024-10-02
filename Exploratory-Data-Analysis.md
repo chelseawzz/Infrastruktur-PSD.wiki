@@ -1,4 +1,4 @@
-EDA (_Exploratory Data Analytics_) adalah pendekatan untuk analisis data dengan menggunakan berbagai teknik untuk mendapatkan wawasan tentang data.
+EDA (_Exploratory Data Analysis_) adalah pendekatan untuk analisis data dengan menggunakan berbagai teknik untuk mendapatkan wawasan tentang data.
 
 Basic steps in any exploratory data analysis :
 1. Pembersihan dan prapemrosesan.
