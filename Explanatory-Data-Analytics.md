@@ -178,9 +178,7 @@ Lakukan Filter pada data untuk menemukan suatu wawasan.
 # Kode ini digunakan untuk mendapatkan informasi tentang lokasi dan suhu untuk kondisi cuaca "partly cloudy."
 filtered_data = data[data['condition_text'].str.lower() == 'partly cloudy']
 filtered_data[['location_name', 'temperature_celsius', 'condition_text']]
-```
 
-```python
 # Membuat boxplot untuk suhu dalam Celsius
 plt.figure(figsize=(8, 6))
 sns.boxplot(data=filtered_data, y='temperature_celsius')
@@ -189,22 +187,22 @@ plt.ylabel('Temperature (Celsius)')
 plt.show()
 ```
 
-```python
-# Membuat boxplot untuk suhu dalam Celsius
-plt.figure(figsize=(8, 6))
-sns.boxplot(data=filtered_data, y='temperature_celsius')
-plt.title('Boxplot of Temperature (Celsius) for Partly Cloudy Condition')
-plt.ylabel('Temperature (Celsius)')
-plt.show()
-```
+output :
+
+<img width="635" alt="temp" src="https://github.com/user-attachments/assets/6dfaed4f-c84b-4e75-b0c3-0d1d0c1664d8">
+
+Pada boxplot tersebut : 
+Maximum suhu : 40°C
+Minimum Suhu : 15°C
+Median : 27°C
+Outlier dalam boxplot ini menunjukkan adanya variasi suhu yang cukup ekstrim pada kondisi sebagian berawan.
+
 
 ```python
 # Kode ini digunakan untuk mendapatkan informasi tentang lokasi dan suhu untuk kondisi cuaca "Sunny."
 filtered_data2 = data[data['condition_text'] == 'Sunny']
 filtered_data2[['location_name', 'temperature_celsius', 'condition_text']]
-```
 
-```python
 # Membuat boxplot untuk suhu dalam Celsius
 plt.figure(figsize=(8, 6))
 sns.boxplot(data=filtered_data2, y='temperature_celsius')
@@ -217,38 +215,36 @@ plt.ylabel('Temperature (Celsius)')
 plt.show()
 ```
 
-```python
-# Kode ini digunakan untuk mendapatkan informasi tentang lokasi dan suhu untuk kondisi cuaca "Clear."
-filtered_data3 = data[data['condition_text'] == 'Sunny']
-filtered_data3[['location_name', 'air_quality_Ozone', 'condition_text']]
-```
+output :
+
+<img width="635" alt="sunny" src="https://github.com/user-attachments/assets/77d47a80-a0ac-4cc6-9fe5-c440e2ab01f3">
+
 
 ```python
+# Kode ini digunakan untuk mendapatkan informasi tentang lokasi dan suhu untuk kondisi cuaca "Clear."
+filtered_data4 = data[data['condition_text'] == 'Clear']
+filtered_data4[['location_name', 'temperature_celsius', 'condition_text']]
+
 # Membuat boxplot
-plt.figure(figsize=(10, 6))
-sns.boxplot(x='condition_text', y='air_quality_Ozone', data=filtered_data3)
-plt.title('Boxplot of Air Quality Ozone Levels', fontsize=16)
-plt.xlabel('Weather Condition', fontsize=14)
-plt.ylabel('Ozone Level (ppb)', fontsize=14)
-plt.grid(axis='y')
+plt.figure(figsize=(8, 6))
+sns.boxplot(data=filtered_data4, y='temperature_celsius')
+plt.title('Boxplot of Temperature (Celsius) for Clear')
+plt.ylabel('Temperature (Celsius)')
 
 # Menampilkan plot
 plt.show()
+
 ```
 
-```python
-# Kode ini digunakan untuk mendapatkan informasi tentang lokasi dan suhu untuk kondisi cuaca "Clear."
-filtered_data3 = data[data['condition_text'] == 'Sunny']
-filtered_data3[['location_name', 'temperature_celsius', 'condition_text']]
-```
+output :
+
+<img width="637" alt="clear" src="https://github.com/user-attachments/assets/0aca80d2-c76b-4a09-9696-2e24221d19d7">
 
 ```python
 # Kode ini digunakan untuk mendapatkan informasi tentang lokasi dan suhu untuk kondisi cuaca "Moderate or heavy rain with thunder."
 filtered_data6 = data[data['condition_text'] == 'Moderate or heavy rain with thunder']
-filtered_data3[['location_name', 'temperature_celsius', 'condition_text']]
-```
+filtered_data6[['location_name', 'temperature_celsius', 'condition_text']]
 
-```python
 # Membuat boxplot untuk suhu dalam Celsius
 plt.figure(figsize=(8, 6))
 sns.boxplot(data=filtered_data6, y='temperature_celsius')
@@ -260,5 +256,10 @@ plt.ylabel('Temperature (Celsius)')
 # Menampilkan plot
 plt.show()
 ```
+
+output : 
+
+<img width="635" alt="mode" src="https://github.com/user-attachments/assets/786e9af4-8133-49ec-b6ec-5c1b9a1575a2">
+
 
 Terimakasih : 😊
