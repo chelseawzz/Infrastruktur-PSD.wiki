@@ -101,7 +101,7 @@ Heatmap of correlation :
 
 ![123](https://github.com/user-attachments/assets/e5dc3496-21c1-4688-bc32-e9cbf935bdbe)
 
-_Dari Heatmap diatas : _
+Dari Heatmap diatas : 
 
 Nilai 1 berarti korelasi sempurna positif, artinya kedua variabel bergerak bersama-sama.
 Nilai -1 berarti korelasi sempurna negatif, artinya satu variabel naik saat yang lain turun.
