@@ -96,81 +96,28 @@ null_values
 jenis_condition = data['condition_text'].unique()
 jenis_condition
 ```
-2. Menghitung korelasi antara Suhu(c) dengan Kualitas Udara.
-```python
-correlation_matrix = data[['temperature_celsius', 'air_quality_PM2.5', 'air_quality_PM10']].corr()
-print(correlation_matrix)
-# Membuat heatmap
-plt.figure(figsize=(8, 6))
-sns.heatmap(correlation_matrix, annot=True, cmap='coolwarm', fmt=".2f", square=True, cbar=True)
-plt.title('Heatmap of Temperature and Air Quality Correlation')
-plt.show()
-```
 
-3. Menghitung korelasi antara Suhu(c) dengan Kecepatan Angin.
-```python
-correlation_matrix1 = data[['temperature_celsius', 'wind_mph', 'wind_kph']].corr()
-print(correlation_matrix1)
+Heatmap of correlation : 
 
-# Membuat heatmap
-plt.figure(figsize=(8, 6))
-sns.heatmap(correlation_matrix1, annot=True, cmap='coolwarm', fmt=".2f", square=True, cbar=True)
-plt.title('Heatmap of Temperature and Wind Velocity')
-plt.show()
-```
-output :
+![123](https://github.com/user-attachments/assets/e5dc3496-21c1-4688-bc32-e9cbf935bdbe)
 
-<img width="443" alt="wind" src="https://github.com/user-attachments/assets/26a216d0-807e-417d-809d-9da802b635b7">
-
-Suhu vs Keceepatan angin  (0.04): Korelasi positif yang sangat lemah antara suhu dan wind_mph , 
-artinya sedikit peningkatan suhu berpotensi berkaitan# dengan sedikit peningkatan wind_mph, namun pengaruhnya minimal.
-
-4. Menghitung korelasi antara Suhu(c) dengan Kelembaban.
-```python
-correlation_matrix2 = data[['humidity', 'temperature_celsius']].corr()
-print(correlation_matrix2)
-# Membuat heatmap
-plt.figure(figsize=(8, 6))
-sns.heatmap(correlation_matrix2, annot=True, cmap='coolwarm', fmt=".2f", square=True, cbar=True)
-plt.title('Heatmap of Temperature and humidity')
-plt.show()
-```
-
-output :
-
-<img width="449" alt="Heatmap" src="https://github.com/user-attachments/assets/84fc870d-383e-47cf-9b50-f2f6c797e00e">
-
-Humidity vs Temperature Celsius (-0.48): Korelasi negatif moderat antara kelembaban dan suhu. 
-Ini berarti bahwa ketika suhu meningkat, kelembaban cenderung menurun, tetapi tidak dalam hubungan yang sangat kuat.
-
-Perlu diingat bahwa :
+_Dari Heatmap diatas : _
 
 Nilai 1 berarti korelasi sempurna positif, artinya kedua variabel bergerak bersama-sama.
 Nilai -1 berarti korelasi sempurna negatif, artinya satu variabel naik saat yang lain turun.
 Nilai 0 berarti tidak ada korelasi antara kedua variabel.
 
+Beberapa insight yang dapat diambil : 
 
-5. Menghitung korelasi antara Suhu(c) dengan Curah Hujan.
-```python
-correlation_matrix3 = data[['precip_mm', 'precip_in','temperature_celsius']].corr()
-print(correlation_matrix3)
-# Membuat heatmap
-plt.figure(figsize=(8, 6))
-sns.heatmap(correlation_matrix3, annot=True, cmap='coolwarm', fmt=".2f", square=True, cbar=True)
-plt.title('Heatmap of Temperature and Precipitation')
-plt.show()
-```
+1. Suhu vs Keceepatan angin  (0.04): Korelasi positif yang sangat lemah antara suhu dan wind_mph , 
+artinya sedikit peningkatan suhu berpotensi berkaitan# dengan sedikit peningkatan wind_mph, namun pengaruhnya minimal.
 
-output :
+2. Humidity vs Temperature Celsius (-0.48): Korelasi negatif moderat antara kelembaban dan suhu. 
+Ini berarti bahwa ketika suhu meningkat, kelembaban cenderung menurun, tetapi tidak dalam hubungan yang sangat kuat.
 
-<img width="445" alt="percip" src="https://github.com/user-attachments/assets/1e6742f2-9fad-4f7a-8cac-cf6827467656">
-
-Precip_mm vs Temperature (-0.07): Korelasi negatif yang sangat lemah antara curah hujan dalam milimeter dan suhu. 
+3. Precip_mm vs Temperature (-0.07): Korelasi negatif yang sangat lemah antara curah hujan dalam milimeter dan suhu. 
 Ini berarti bahwa kenaikan atau penurunan suhu hampir tidak berpengaruh pada curah hujan dalam milimeter.
 
-Korelasi Keseluruhan : 
-
-![12](https://github.com/user-attachments/assets/cab2d73a-fce8-47c9-8ffd-027871bbc93d)
 
 ### Mencari Insight pada data : 
 
