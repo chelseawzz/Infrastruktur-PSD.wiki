@@ -97,7 +97,25 @@ jenis_condition = data['condition_text'].unique()
 jenis_condition
 ```
 
-Heatmap of correlation : 
+2. Mengambil data numeric pada dataset.
+```python
+numeric_cols = ['latitude',
+    'longitude',
+    'temperature_celsius',
+    'temperature_fahrenheit',
+    'air_quality_PM2.5',
+    'air_quality_PM10',
+    'air_quality_us-epa-index',
+    'air_quality_gb-defra-index',
+    'humidity', 'precip_mm','precip_in',
+    'air_quality_Ozone','air_quality_Nitrogen_dioxide']
+data_numeric = data[numeric_cols]
+
+correlation_matrix1 = data_numeric.corr()
+print(correlation_matrix1)
+```
+
+3. Heatmap of correlation : 
 
 ![123](https://github.com/user-attachments/assets/e5dc3496-21c1-4688-bc32-e9cbf935bdbe)
 
