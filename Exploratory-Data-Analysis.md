@@ -168,6 +168,9 @@ output :
 Precip_mm vs Temperature (-0.07): Korelasi negatif yang sangat lemah antara curah hujan dalam milimeter dan suhu. 
 Ini berarti bahwa kenaikan atau penurunan suhu hampir tidak berpengaruh pada curah hujan dalam milimeter.
 
+Korelasi Keseluruhan : 
+
+![12](https://github.com/user-attachments/assets/cab2d73a-fce8-47c9-8ffd-027871bbc93d)
 
 ### Mencari Insight pada data : 
 
